@@ -22,3 +22,7 @@ setInterval(()=>{const d=new Date();clock.textContent=d.toLocaleTimeString('zh-C
 
 const themeBtn=document.getElementById('themeBtn');
 themeBtn.onclick=()=>{const n=document.documentElement.dataset.theme==='night'?'day':'night';document.documentElement.dataset.theme=n;try{localStorage.setItem('theme',n)}catch(e){}};
+const wipe=document.createElement('div');wipe.id='wipe';wipe.innerHTML='<span>🍁</span>';document.body.appendChild(wipe);
+document.querySelectorAll('a[href^="/"]').forEach(a=>{const p=location.pathname;if(a.getAttribute('href')===p||(p==='/'&&a.getAttribute('href')==='/'))a.classList.add('active');
+a.addEventListener('click',e=>{if(e.metaKey||e.ctrlKey)return;const href=a.getAttribute('href');if(href===p)return;e.preventDefault();wipe.style.setProperty('--wx',e.clientX/innerWidth*100+'%');wipe.style.setProperty('--wy',e.clientY/innerHeight*100+'%');wipe.classList.add('on');setTimeout(()=>location.href=href,560)})});
+addEventListener('pageshow',()=>wipe.classList.remove('on'));

@@ -74,3 +74,16 @@ footer{position:relative;z-index:2;text-align:center;color:var(--muted);padding:
 #top.show{opacity:1;pointer-events:auto}
 .reveal{opacity:0;transform:translateY(26px);transition:.7s}
 .reveal.in{opacity:1;transform:none}
+@view-transition{navigation:auto}
+::view-transition-old(root){animation:vt-out .45s ease both}
+::view-transition-new(root){animation:vt-in .55s cubic-bezier(.22,1,.36,1) both}
+@keyframes vt-out{to{opacity:0;transform:translateY(-18px) scale(.995);filter:blur(4px)}}
+@keyframes vt-in{from{opacity:0;transform:translateY(26px);filter:blur(6px)}}
+main>*{animation:rise .7s cubic-bezier(.22,1,.36,1) both}
+main>*:nth-child(2){animation-delay:.08s}main>*:nth-child(3){animation-delay:.16s}main>*:nth-child(4){animation-delay:.24s}
+@keyframes rise{from{opacity:0;transform:translateY(28px)}}
+#wipe{position:fixed;inset:0;z-index:90;pointer-events:none;background:linear-gradient(115deg,var(--accent),var(--accent2),var(--gold));clip-path:circle(0% at var(--wx,90%) var(--wy,8%));transition:clip-path .55s cubic-bezier(.7,0,.2,1)}
+#wipe.on{clip-path:circle(150% at var(--wx,90%) var(--wy,8%))}
+#wipe span{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:64px;opacity:0;transition:.3s}
+#wipe.on span{opacity:1;animation:spin 1.2s linear infinite}
+.side-nav a.active{color:#fff;background:linear-gradient(90deg,var(--accent),var(--accent2));border-color:transparent}
