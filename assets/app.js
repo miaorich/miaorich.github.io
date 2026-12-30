@@ -32,7 +32,7 @@ function transition(x,y,href){
   const night=document.documentElement.dataset.theme==='night';
   const frame=document.createElement('iframe');frame.id='nextFrame';frame.src=href;
   let started=false;
-  const begin=()=>{if(started)return;started=true;document.body.appendChild(frame);burn()};
+  const begin=()=>{if(started)return;started=true;document.body.appendChild(frame);document.querySelectorAll('main,header,.side-nav,footer').forEach(el=>el.style.visibility='hidden');burn()};
   frame.onload=begin;setTimeout(begin,700);
   function burn(){
     window.__fxBusy=true;
@@ -45,16 +45,16 @@ function transition(x,y,href){
       fctx.clearRect(0,0,fxW,fxH);
       // 不透明覆盖层(上一页的焦层/浓雾),中间烧出/散出洞露出下层新页
       fctx.beginPath();fctx.rect(0,0,fxW,fxH);
-      for(let a=6.29;a>=0;a-=.04){const rr=Math.max(R*(1+noise(a+t/260)*.14),0);const px=x+Math.cos(a)*rr,py=y+Math.sin(a)*rr;a===6.29?fctx.moveTo(px,py):fctx.lineTo(px,py)}
+      for(let a=6.29;a>=0;a-=.04){const rr=Math.max(R*(1+noise(a+t/180)*.22),0);const px=x+Math.cos(a)*rr,py=y+Math.sin(a)*rr;a===6.29?fctx.moveTo(px,py):fctx.lineTo(px,py)}
       fctx.closePath();
       fctx.fillStyle=night?'rgba(22,18,46,1)':'rgba(43,30,27,1)';fctx.fill('evenodd');
       // 边缘燃烧带/雾边
       fctx.beginPath();
-      for(let a=0;a<=6.29;a+=.04){const rr=R*(1+noise(a+t/260)*.14);const px=x+Math.cos(a)*rr,py=y+Math.sin(a)*rr;a===0?fctx.moveTo(px,py):fctx.lineTo(px,py)}
+      for(let a=0;a<=6.29;a+=.04){const rr=R*(1+noise(a+t/180)*.22);const px=x+Math.cos(a)*rr,py=y+Math.sin(a)*rr;a===0?fctx.moveTo(px,py):fctx.lineTo(px,py)}
       fctx.closePath();
-      fctx.lineWidth=night?46:30;
+      fctx.lineWidth=night?26:16;
       fctx.strokeStyle=night?'rgba(90,80,160,.55)':'rgba(255,110,40,.9)';
-      fctx.shadowBlur=night?40:34;fctx.shadowColor=night?'rgba(140,130,255,.8)':'rgba(255,150,50,.95)';
+      fctx.shadowBlur=night?18:14;fctx.shadowColor=night?'rgba(140,130,255,.8)':'rgba(255,150,50,.95)';
       fctx.stroke();fctx.shadowBlur=0;
       if(!night){fctx.lineWidth=9;fctx.strokeStyle='rgba(255,205,90,.95)';fctx.stroke();
         fctx.lineWidth=3;fctx.strokeStyle='rgba(150,130,255,.8)';fctx.stroke()}
