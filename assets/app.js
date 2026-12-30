@@ -2,8 +2,8 @@
 const c=document.getElementById('leaves'),x=c.getContext('2d');let W,H,ps=[];
 function rs(){W=c.width=innerWidth;H=c.height=innerHeight}rs();addEventListener('resize',rs);
 const glyphs=['🍁','🌸','✿','🐾','✦'];
-for(let i=0;i<42;i++)ps.push({x:Math.random()*innerWidth,y:Math.random()*innerHeight,s:12+Math.random()*18,v:.4+Math.random()*1.1,ph:Math.random()*6.28,g:glyphs[i%glyphs.length],r:Math.random()*6.28});
-(function tick(t){x.clearRect(0,0,W,H);for(const p of ps){p.y+=p.v;p.x+=Math.sin(t/900+p.ph)*.7;p.r+=.008;if(p.y>H+30){p.y=-30;p.x=Math.random()*W}
+for(let i=0;i<22;i++)ps.push({x:Math.random()*innerWidth,y:Math.random()*innerHeight,s:12+Math.random()*18,v:.4+Math.random()*1.1,ph:Math.random()*6.28,g:glyphs[i%glyphs.length],r:Math.random()*6.28});
+(function tick(t){if(window.__fxBusy){requestAnimationFrame(tick);return}x.clearRect(0,0,W,H);for(const p of ps){p.y+=p.v;p.x+=Math.sin(t/900+p.ph)*.7;p.r+=.008;if(p.y>H+30){p.y=-30;p.x=Math.random()*W}
 x.save();x.translate(p.x,p.y);x.rotate(p.r);x.font=p.s+'px serif';x.globalAlpha=.55;x.fillText(p.g,-p.s/2,p.s/2);x.restore()}requestAnimationFrame(tick)})(0);
 const lines=['日常、图片、收藏、碎碎念，什么都往里放一点。','站长负责摸鱼，小凛负责看门。喵。','交个朋友吧 (～￣▽￣)→'];
 const el=document.getElementById('typed');if(el){let li=0,ci=0,del=false;
@@ -31,7 +31,7 @@ function transition(x,y,href){
   if(reduced){location.href=href;return}
   const night=document.documentElement.dataset.theme==='night';
   const maxR=Math.hypot(Math.max(x,fxW-x),Math.max(y,fxH-y))*1.15;
-  const t0=performance.now(),D=1000;let navigated=false;
+  window.__fxBusy=true;const t0=performance.now(),D=1000;let navigated=false;
   const sparks=[];for(let i=0;i<70;i++)sparks.push({a:Math.random()*6.28,r:Math.random(),s:.5+Math.random(),paw:Math.random()<.12});
   function frame(t){
     const k=Math.min(1,(t-t0)/D);
