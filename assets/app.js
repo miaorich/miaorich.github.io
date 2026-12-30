@@ -69,3 +69,28 @@ function transition(x,y,href){
 document.querySelectorAll('a[href^="/"]').forEach(a=>{const p=location.pathname;
   const activeMap={'/poem.html':'/columns.html'};if(a.getAttribute('href')===(activeMap[p]||p)||(p==='/'&&a.getAttribute('href')==='/'))a.classList.add('active');
   a.addEventListener('click',e=>{if(e.metaKey||e.ctrlKey)return;const href=a.getAttribute('href');if(href===p)return;e.preventDefault();transition(e.clientX,e.clientY,href)})});
+// 网易云「我喜欢的音乐」外链播放器 + 站内搜索
+const musicBtn=document.createElement('button');musicBtn.id='musicBtn';musicBtn.textContent='🎵';musicBtn.title='我喜欢的音乐';document.body.appendChild(musicBtn);
+const musicBox=document.createElement('div');musicBox.id='musicBox';
+musicBox.innerHTML='<iframe frameborder="no" width="330" height="430" src="https://music.163.com/outchain/player?type=0&id=9247680527&auto=0&height=430"></iframe>';
+document.body.appendChild(musicBox);
+musicBtn.onclick=()=>musicBox.classList.toggle('open');
+const searchBtn=document.createElement('button');searchBtn.id='searchBtn';searchBtn.textContent='🔍';searchBtn.title='站内搜索';
+const themeBtnEl=document.getElementById('themeBtn');themeBtnEl.parentNode.insertBefore(searchBtn,themeBtnEl);
+const indexData=[{t:'大墙上蒿行 · 曹丕',u:'/poem.html',k:'古文 喜欢的文章 曹丕'},{t:'栏目',u:'/columns.html',k:'日常 图片 收藏 碎碎念 喜欢的文章'},{t:'最近 · 小站搬家了',u:'/posts.html',k:'最近 搬家'},{t:'友链',u:'/friends.html',k:'朋友 reimu'},{t:'首页',u:'/index.html',k:'枫与凛 小凛'}];
+const searchBox=document.createElement('div');searchBox.id='searchBox';
+searchBox.innerHTML='<div class="panel"><input placeholder="搜文章、栏目…（Esc 关闭）"><div class="results"></div></div>';
+document.body.appendChild(searchBox);
+const sInput=searchBox.querySelector('input'),sRes=searchBox.querySelector('.results');
+function renderSearch(q){sRes.innerHTML=indexData.filter(i=>!q||(i.t+i.k).includes(q)).map(i=>`<a href="${i.u}">${i.t}</a>`).join('')||'<p style="color:var(--muted);padding:10px">没找到喵</p>'}
+searchBtn.onclick=()=>{searchBox.classList.add('open');renderSearch('');sInput.focus()};
+sInput.oninput=()=>renderSearch(sInput.value.trim());
+searchBox.onclick=e=>{if(e.target===searchBox)searchBox.classList.remove('open')};
+addEventListener('keydown',e=>{if(e.key==='Escape')searchBox.classList.remove('open')});
+const rt=document.getElementById('runtime');if(rt)rt.textContent=Math.max(1,Math.floor((Date.now()-new Date('2026-12-30T00:00:00+08:00'))/86400000)+1);
+// 猫爪光标 + 跟随光环
+const ring=document.createElement('div');ring.id='cursorRing';document.body.appendChild(ring);
+let rx=innerWidth/2,ry=innerHeight/2,tx=rx,ty=ry;
+addEventListener('mousemove',e=>{tx=e.clientX;ty=e.clientY;
+  ring.classList.toggle('big',!!e.target.closest('a,button'))});
+(function ringTick(){rx+=(tx-rx)*.18;ry+=(ty-ry)*.18;ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(ringTick)})();
