@@ -21,7 +21,51 @@ const clock=document.getElementById('clock');if(clock)setInterval(()=>{const d=n
 
 const themeBtn=document.getElementById('themeBtn');
 themeBtn.onclick=()=>{const n=document.documentElement.dataset.theme==='night'?'day':'night';document.documentElement.dataset.theme=n;try{localStorage.setItem('theme',n)}catch(e){}};
-const wipe=document.createElement('div');wipe.id='wipe';wipe.innerHTML='<span>🍁</span>';document.body.appendChild(wipe);
-document.querySelectorAll('a[href^="/"]').forEach(a=>{const p=location.pathname;if(a.getAttribute('href')===p||(p==='/'&&a.getAttribute('href')==='/'))a.classList.add('active');
-a.addEventListener('click',e=>{if(e.metaKey||e.ctrlKey)return;const href=a.getAttribute('href');if(href===p)return;e.preventDefault();wipe.style.setProperty('--wx',e.clientX/innerWidth*100+'%');wipe.style.setProperty('--wy',e.clientY/innerHeight*100+'%');wipe.classList.add('on');setTimeout(()=>location.href=href,560)})});
-addEventListener('pageshow',()=>wipe.classList.remove('on'));
+
+// 焰火燎天(白天)/浓雾合拢(夜晚) 转场:从点击处扩散/向点击处合拢,1秒
+const fx=document.createElement('canvas');fx.id='fx';document.body.appendChild(fx);
+const fctx=fx.getContext('2d');let fxW,fxH;function fxRs(){fxW=fx.width=innerWidth;fxH=fx.height=innerHeight}fxRs();addEventListener('resize',fxRs);
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function noise(a){return Math.sin(a*3.1)*.5+Math.sin(a*7.3+1.7)*.3+Math.sin(a*13.7+4.2)*.2}
+function transition(x,y,href){
+  if(reduced){location.href=href;return}
+  const night=document.documentElement.dataset.theme==='night';
+  const maxR=Math.hypot(Math.max(x,fxW-x),Math.max(y,fxH-y))*1.15;
+  const t0=performance.now(),D=1000;let navigated=false;
+  const sparks=[];for(let i=0;i<70;i++)sparks.push({a:Math.random()*6.28,r:Math.random(),s:.5+Math.random(),paw:Math.random()<.12});
+  function frame(t){
+    const k=Math.min(1,(t-t0)/D);
+    fctx.clearRect(0,0,fxW,fxH);
+    if(!night){ // 火焰从点击处扩散
+      const R=maxR*(k<.55?k/.55:1), fade=k<.55?1:1-(k-.55)/.45;
+      fctx.beginPath();
+      for(let a=0;a<=6.29;a+=.05){const rr=R*(1+noise(a+t/300)*.16*(1-k*.5));const px=x+Math.cos(a)*rr,py=y+Math.sin(a)*rr;a===0?fctx.moveTo(px,py):fctx.lineTo(px,py)}
+      fctx.closePath();
+      const g=fctx.createRadialGradient(x,y,0,x,y,Math.max(R,1));
+      g.addColorStop(0,`rgba(46,32,28,${.96*fade})`);g.addColorStop(.78,`rgba(80,40,30,${.96*fade})`);
+      g.addColorStop(.92,`rgba(255,110,40,${.95*fade})`);g.addColorStop(.98,`rgba(255,190,80,${.9*fade})`);g.addColorStop(1,`rgba(140,120,255,${.55*fade})`);
+      fctx.fillStyle=g;fctx.fill();
+      for(const s of sparks){const rr=R*s.r,px=x+Math.cos(s.a)*rr,py=y+Math.sin(s.a)*rr-k*60*s.s;
+        fctx.globalAlpha=Math.max(0,(1-k))*0.9;fctx.font=(s.paw?15:10*s.s)+'px serif';fctx.fillText(s.paw?'🐾':'✦',px,py)}
+      fctx.globalAlpha=1;
+    }else{ // 浓雾向点击处合拢再散开
+      const cover=k<.55?k/.55:1-(k-.55)/.45; // 0->1->0
+      const hole=maxR*(1-cover);
+      fctx.beginPath();fctx.rect(0,0,fxW,fxH);
+      for(let a=6.29;a>=0;a-=.05){const rr=Math.max(hole*(1+noise(a+t/500)*.22),0);const px=x+Math.cos(a)*rr,py=y+Math.sin(a)*rr;a===6.29?fctx.moveTo(px,py):fctx.lineTo(px,py)}
+      fctx.closePath();
+      const g=fctx.createRadialGradient(x,y,Math.max(hole*.6,1),x,y,maxR);
+      g.addColorStop(0,'rgba(38,32,66,.55)');g.addColorStop(.5,'rgba(30,26,58,.92)');g.addColorStop(1,'rgba(18,14,40,.98)');
+      fctx.fillStyle=g;fctx.fill('evenodd');
+      for(const s of sparks){const px=(s.r*fxW+Math.sin(t/700+s.a)*30),py=(s.a/6.28*fxH);
+        fctx.globalAlpha=cover*.8;fctx.font=(s.paw?15:9*s.s)+'px serif';fctx.fillStyle='#cfd8ff';fctx.fillText(s.paw?'🐾':'✦',px,py)}
+      fctx.globalAlpha=1;
+    }
+    if(k>=.55&&!navigated){navigated=true;location.href=href;return}
+    if(k<1)requestAnimationFrame(frame);else fctx.clearRect(0,0,fxW,fxH);
+  }
+  requestAnimationFrame(frame);
+}
+document.querySelectorAll('a[href^="/"]').forEach(a=>{const p=location.pathname;
+  if(a.getAttribute('href')===p||(p==='/'&&a.getAttribute('href')==='/'))a.classList.add('active');
+  a.addEventListener('click',e=>{if(e.metaKey||e.ctrlKey)return;const href=a.getAttribute('href');if(href===p)return;e.preventDefault();transition(e.clientX,e.clientY,href)})});
