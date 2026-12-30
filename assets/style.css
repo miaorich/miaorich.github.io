@@ -120,3 +120,6 @@ a,button{cursor:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' 
 @media(pointer:coarse){#cursorRing{display:none}}
 
 #nextFrame{position:fixed;inset:0;width:100%;height:100%;border:0;z-index:94;background:var(--bg)}
+
+.embed .reveal{opacity:1!important;transform:none!important}
+.embed .side-nav,.embed header{opacity:1}

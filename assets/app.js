@@ -1,3 +1,4 @@
+if(new URLSearchParams(location.search).has('embed'))document.documentElement.classList.add('embed');
 
 const c=document.getElementById('leaves'),x=c.getContext('2d');let W,H,ps=[];
 function rs(){W=c.width=innerWidth;H=c.height=innerHeight}rs();addEventListener('resize',rs);
@@ -30,7 +31,7 @@ function noise(a){return Math.sin(a*3.1)*.5+Math.sin(a*7.3+1.7)*.3+Math.sin(a*13
 function transition(x,y,href){
   if(reduced){location.href=href;return}
   const night=document.documentElement.dataset.theme==='night';
-  const frame=document.createElement('iframe');frame.id='nextFrame';frame.src=href+(href.includes('?')?'&':'?')+'t='+Date.now();
+  const frame=document.createElement('iframe');frame.id='nextFrame';frame.src=href+(href.includes('?')?'&':'?')+'embed=1&t='+Date.now();
   let started=false;
   const begin=()=>{if(started)return;started=true;document.body.appendChild(frame);document.querySelectorAll('main,header,.side-nav,footer').forEach(el=>el.style.visibility='hidden');burn()};
   frame.onload=begin;setTimeout(begin,700);
