@@ -67,5 +67,5 @@ function transition(x,y,href){
   requestAnimationFrame(frame);
 }
 document.querySelectorAll('a[href^="/"]').forEach(a=>{const p=location.pathname;
-  if(a.getAttribute('href')===p||(p==='/'&&a.getAttribute('href')==='/'))a.classList.add('active');
+  const activeMap={'/poem.html':'/columns.html'};if(a.getAttribute('href')===(activeMap[p]||p)||(p==='/'&&a.getAttribute('href')==='/'))a.classList.add('active');
   a.addEventListener('click',e=>{if(e.metaKey||e.ctrlKey)return;const href=a.getAttribute('href');if(href===p)return;e.preventDefault();transition(e.clientX,e.clientY,href)})});
