@@ -19,3 +19,6 @@ document.addEventListener('click',e=>{const s=document.createElement('div');s.te
 document.body.appendChild(s);requestAnimationFrame(()=>{s.style.transform='translateY(-46px) scale(1.5) rotate(24deg)';s.style.opacity='0'});setTimeout(()=>s.remove(),850)});
 const clock=document.getElementById('clock');
 setInterval(()=>{const d=new Date();clock.textContent=d.toLocaleTimeString('zh-CN',{hour12:false})},1000);
+
+const themeBtn=document.getElementById('themeBtn');
+themeBtn.onclick=()=>{const n=document.documentElement.dataset.theme==='night'?'day':'night';document.documentElement.dataset.theme=n;try{localStorage.setItem('theme',n)}catch(e){}};
