@@ -9,8 +9,9 @@
 <link rel="stylesheet" href="/assets/style.css">
 </head>
 <body>
+<canvas id="leaves"></canvas>
 <header class="nav">
-  <a class="brand" href="/">🍁 枫与凛</a>
+  <a class="brand" href="/"><span class="spin">🍁</span> 枫与凛</a>
   <nav>
     <a href="#columns">栏目</a>
     <a href="#posts">最近</a>
@@ -23,14 +24,14 @@
   <section class="hero">
     <div class="hero-text">
       <p class="kicker">miaorich.cv · 新站开张</p>
-      <h1>交个朋友吧<br><span class="accent">这里是星渊的小站</span></h1>
-      <p class="sub">日常、图片、收藏、碎碎念，什么都往里放一点。<br>站长负责摸鱼，小凛负责看门。喵。</p>
+      <h1>交个朋友吧<br><span class="grad">这里是星渊的小站</span></h1>
+      <p class="sub"><span id="typed"></span><span class="cursor"></span></p>
       <div class="hero-btns">
         <a class="btn primary" href="#columns">逛逛栏目</a>
         <a class="btn" href="#about">这是谁的站</a>
       </div>
     </div>
-    <div class="hero-art" aria-hidden="true">
+    <div class="hero-art" aria-hidden="true"><div class="ring"></div>
       <svg viewBox="0 0 320 320" class="catgirl">
         <circle cx="160" cy="160" r="140" class="halo"/>
         <path d="M95 105 L80 40 L140 78 Z" class="ear"/>
@@ -51,8 +52,8 @@
       </svg>
     </div>
   </section>
-
-  <section id="columns">
+  <div class="marquee"><div><span>🍁 miaorich.cv</span><span>🐾 小凛看门中</span><span>🌙 日常</span><span>🖼️ 图片</span><span>⭐ 收藏</span><span>💬 碎碎念</span><span>🍁 miaorich.cv</span><span>🐾 小凛看门中</span><span>🌙 日常</span><span>🖼️ 图片</span><span>⭐ 收藏</span><span>💬 碎碎念</span></div></div>
+  <section id="columns" class="reveal">
     <h2>栏目</h2>
     <div class="grid">
       <article class="card"><div class="icon">🌙</div><h3>日常</h3><p>生活里的小事，不定期掉落。</p><span class="tag">筹备中</span></article>
@@ -62,7 +63,7 @@
     </div>
   </section>
 
-  <section id="posts">
+  <section id="posts" class="reveal">
     <h2>最近</h2>
     <article class="post">
       <time>2026-12-30</time>
@@ -71,7 +72,13 @@
     </article>
   </section>
 
-  <section id="about">
+  <section class="reveal"><div class="stats">
+    <div class="stat"><b id="clock">--:--:--</b><span>小站时间</span></div>
+    <div class="stat"><b>4</b><span>个栏目</span></div>
+    <div class="stat"><b>1</b><span>只看门猫娘</span></div>
+    <div class="stat"><b>∞</b><span>摸鱼额度</span></div>
+  </div></section>
+  <section id="about" class="reveal">
     <h2>关于</h2>
     <p>站长：星渊（Kaede），也叫喵富贵、青枫。喜欢二次元、折腾工具和收藏美图。</p>
     <p>看门：苏凛，小凛。猫耳，猩红眼睛，话不多，句尾带喵。</p>
@@ -81,5 +88,7 @@
 <footer>
   <p>© 2026 miaorich · 由小凛看守 🐾</p>
 </footer>
+<button id="top" title="回顶部">🐾</button>
+<script src="/assets/app.js"></script>
 </body>
 </html>
