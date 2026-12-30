@@ -1,591 +1,85 @@
-
-  <!DOCTYPE html>
-  <html lang="en"  >
-  <head>
-  <meta charset="utf-8">
-  
-
-  
-
-  
-
-  
-  <script>window.REIMU_CONFIG = {};window.REIMU_CONFIG.icon_font = '4552607_tq6stt6tcg';window.REIMU_CONFIG.clipboard_tips = {"success":"复制成功(*^▽^*)","fail":"复制失败 (ﾟ⊿ﾟ)ﾂ","copyright":{"enable":false,"count":50,"content":"本文版权：本博客所有文章除特别声明外，均采用 BY-NC-SA 许可协议。转载请注明出处！"}};</script>
-  
-  
-  <title>
-    
-    故渊
-  </title>
-  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-  <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin><link rel="preload" as="style" href="https://fonts.googleapis.com/css?family=Mulish:400,400italic,700,700italic%7CNoto%20Serif%20SC:400,400italic,700,700italic&display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Mulish:400,400italic,700,700italic%7CNoto%20Serif%20SC:400,400italic,700,700italic&display=swap" media="print" onload="this.media&#x3D;&#39;all&#39;">
-  
-    <link rel="preload" href="//at.alicdn.com/t/c/font_4552607_tq6stt6tcg.woff2" as="font" type="font/woff2" crossorigin="anonymous">
-  
-  
-    
-<link rel="stylesheet" href="/css/loader.css">
-
-  
-  
-    <meta name="description" content="交个朋友吧！(～￣▽￣)→">
-<meta property="og:type" content="website">
-<meta property="og:title" content="故渊">
-<meta property="og:url" content="https://youth-maple.github.io/index.html">
-<meta property="og:site_name" content="故渊">
-<meta property="og:description" content="交个朋友吧！(～￣▽￣)→">
-<meta property="og:locale" content="en_US">
-<meta property="og:image" content="https://youth-maple.github.io/images/banner.webp">
-<meta property="article:author" content="星渊">
-<meta property="article:tag" content="兴趣、二次元、生活">
-<meta name="twitter:card" content="summary">
-<meta name="twitter:image" content="https://youth-maple.github.io/images/banner.webp">
-  
-  
-    <link rel="alternate" href="/atom.xml" title="故渊" type="application/atom+xml">
-  
-  
-    <link rel="shortcut icon" href="/images/%E8%8C%89%E8%8E%89.ico">
-  
-  
-<link rel="stylesheet" href="/css/style.css">
-
-  <link rel="preload" href="https://npm.webcache.cn/photoswipe@5.4.4/dist/photoswipe.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
-  
-  
-  
-  
-    
-<script src="https://npm.webcache.cn/pace-js@1.2.4/pace.min.js" integrity="sha384-k6YtvFUEIuEFBdrLKJ3YAUbBki333tj1CSUisai5Cswsg9wcLNaPzsTHDswp4Az8" crossorigin="anonymous"></script>
-
-  
-  
-    
-<link rel="stylesheet" href="https://npm.webcache.cn/@reimujs/aos@0.1.0/dist/aos.css">
-
-  
-<meta name="generator" content="Hexo 7.3.0"></head>
-
-  <body>
-    
-  <div id='loader'>
-    <div class="loading-left-bg loading-bg"></div>
-    <div class="loading-right-bg loading-bg"></div>
-    <div class="spinner-box">
-      <div class="loading-taichi">
-        
-          <svg width="150" height="150" viewBox="0 0 1024 1024" class="icon" version="1.1" xmlns="https://www.w3.org/2000/svg" shape-rendering="geometricPrecision">
-            <path d="M303.5 432A80 80 0 0 1 291.5 592A80 80 0 0 1 303.5 432z" fill="var(--red-1, #ff5252)" />
-            <path d="M512 65A447 447 0 0 1 512 959L512 929A417 417 0 0 0 512 95A417 417 0 0 0 512 929L512 959A447 447 0 0 1 512 65z 
-           M512 95A417 417 0 0 1 929 512A208.5 208.5 0 0 1 720.5 720.5L720.5 592A80 80 0 0 0 720.5 432A80 80 0 0 0 720.5 592L720.5 720.5A208.5 208.5 0 0 1 512 512A208.5 208.5 0 0 0 303.5 303.5A208.5 208.5 0 0 0 95 512A417 417 0 0 1 512 95z" fill="var(--red-1, #ff5252)" />
-          </svg>
-        
-      </div>
-      <div class="loading-word">少女祈祷中...</div>
-    </div>
-  </div>
-  </div>
-  <script>
-    var time = null;
-    var startLoading = () => {
-      time = Date.now();
-      document.getElementById('loader').classList.remove("loading");
-    }
-    var endLoading = () => {
-      if (!time) {
-        document.body.style.overflow = 'auto';
-        document.getElementById('loader').classList.add("loading");
-      } else {
-        if (Date.now() - time > 500) {
-          time = null;
-          document.body.style.overflow = 'auto';
-          document.getElementById('loader').classList.add("loading");
-        } else {
-          setTimeout(endLoading, 500 - (Date.now() - time));
-          time = null;
-        }
-      }
-    }
-    window.addEventListener('DOMContentLoaded', endLoading);
-    document.getElementById('loader').addEventListener('click', endLoading);
-  </script>
-
-<div id="copy-tooltip" style="pointer-events: none; opacity: 0; transition: all 0.2s ease; position: fixed;top: 50%;left: 50%;z-index: 999;transform: translate(-50%, -50%);color: white;background: rgba(0, 0, 0, 0.5);padding: 10px 15px;border-radius: 10px;">
-</div>
-
-
-    <div id="container">
-      <div id="wrap">
-        <div id="header-nav">
-  <nav id="main-nav">
-    
-      
-        <span class="main-nav-link-wrap">
-          <div class="main-nav-icon icon rotate">
-            &#xe62b;
-          </div>
-          <a class="main-nav-link" href="/">Home</a>
-        </span>
-      
-        <span class="main-nav-link-wrap">
-          <div class="main-nav-icon icon rotate">
-            &#xe62b;
-          </div>
-          <a class="main-nav-link" href="/archives">Archives</a>
-        </span>
-      
-        <span class="main-nav-link-wrap">
-          <div class="main-nav-icon icon rotate">
-            &#xe62b;
-          </div>
-          <a class="main-nav-link" href="/about">About</a>
-        </span>
-      
-        <span class="main-nav-link-wrap">
-          <div class="main-nav-icon icon rotate">
-            &#xe62b;
-          </div>
-          <a class="main-nav-link" href="/friend">Friend</a>
-        </span>
-      
-    
-    <a id="main-nav-toggle" class="nav-icon"></a>
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>枫与凛 · miaorich</title>
+<meta name="description" content="星渊的小站：日常、图片、收藏与碎碎念，由小凛看守。">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍁</text></svg>">
+<link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+<header class="nav">
+  <a class="brand" href="/">🍁 枫与凛</a>
+  <nav>
+    <a href="#columns">栏目</a>
+    <a href="#posts">最近</a>
+    <a href="#about">关于</a>
+    <a href="https://github.com/miaorich" target="_blank" rel="noopener">GitHub</a>
   </nav>
-  <nav id="sub-nav">
-    
-      <a id="nav-rss-link" class="nav-icon" href="/atom.xml" title="RSS Feed" target="_blank"></a>
-    
-    
-    
-  </nav>
-</div>
-<header id="header">
-  
-    
-      <img fetchpriority="high" src="/images/hutao.jpg" alt="">
-    
-  
-  <div id="header-outer">
-    <div id="header-title">
-      
-        
-        
-          <a href="/" id="logo">
-            <h1 data-aos="slide-up">故渊</h1>
-          </a>
-        
-      
-      
-        
-        <h2 id="subtitle-wrap" data-aos="slide-down">
-          
-            <a href="/" id="subtitle">出于草草市井之家，陷没云云繁星大江</a>
-          
-        </h2>
-      
-    </div>
-  </div>
 </header>
 
-        <div id="content">
-          
-          <section id="main">
-  
-  
-    <div class="post-wrapper">
-  <div class="post-wrap-left" data-aos="fade-up">
-    
-      <a class="post-link" href="/2025/04/18/hello-world/" aria-label="行香子·述怀"></a>
-    
-    
-    <div class="post-cover-left">
-      
-        <img data-src="https://github.com/Youth-maple/image/blob/main/102796455_p0.jpg?raw=true" data-sizes="auto" alt="行香子·述怀" class="lazyload">
-      
-    </div>
-    <div class="post-info">
-      <div class="post-meta">
-        <span><span class="icon-calendar"></span>2025-04-18</span>
-        <span><span class="icon-pencil"></span>66 words</span>
-        <span><span class="icon-clock"></span>1 min</span>
-      </div>
-      <h2 class="post-title">行香子·述怀</h2>
-      <article class="post-article">
-        
-          清夜无尘，月色如银。酒斟时、须满十分。浮名浮利，虚苦劳神。叹隙中驹，石中火，梦中身。
-虽抱文章，开口谁亲。且陶陶、乐尽天真。几时归去，作个闲人。对一张琴，一壶酒，一溪云。
-
-        
-      </article>
-    </div>
-  </div>
-</div>
-  
-
-
-
-</section>
-          
-            <aside id="sidebar">
-  <div class="sidebar-wrapper ">
-    <div class="sidebar-wrap" data-aos="fade-up">
-      
-        <div class="sidebar-author">
-  <img data-src="/avatar/%E5%B0%8F%E4%B8%9B%E9%9B%A8.jpg" data-sizes="auto" alt="星渊" class="lazyload">
-  <div class="sidebar-author-name">星渊</div>
-  <div class="sidebar-description">交个朋友吧！(～￣▽￣)→</div>
-</div>
-<div class="sidebar-state">
-  <div class="sidebar-state-article">
-    <div>Posts</div>
-    <div class="sidebar-state-number">1</div>
-  </div>
-  <div class="sidebar-state-category">
-    <div>Categories</div>
-    <div class="sidebar-state-number">0</div>
-  </div>
-  <div class="sidebar-state-tag">
-    <div>Tags</div>
-    <div class="sidebar-state-number">1</div>
-  </div>
-</div>
-<div class="sidebar-social">
-  
-    <div class="icon-twitter sidebar-social-icon">
-      <a href=https://x.com/Immortal_Breeze itemprop="url" target="_blank" aria-label="twitter" rel="noopener external nofollow noreferrer"></a>
-    </div>
-  
-</div>
-<div class="sidebar-menu">
-  
-    
-      <div class="sidebar-menu-link-wrap">
-        <a class="sidebar-menu-link-dummy" href="/" aria-label="Home"></a>
-        <div class="sidebar-menu-icon icon rotate">
-          &#xe62b;
-        </div>
-        <div class="sidebar-menu-link">Home</div>
-      </div>
-    
-      <div class="sidebar-menu-link-wrap">
-        <a class="sidebar-menu-link-dummy" href="/archives" aria-label="Archives"></a>
-        <div class="sidebar-menu-icon icon rotate">
-          &#xe62b;
-        </div>
-        <div class="sidebar-menu-link">Archives</div>
-      </div>
-    
-      <div class="sidebar-menu-link-wrap">
-        <a class="sidebar-menu-link-dummy" href="/about" aria-label="About"></a>
-        <div class="sidebar-menu-icon icon rotate">
-          &#xe62b;
-        </div>
-        <div class="sidebar-menu-link">About</div>
-      </div>
-    
-      <div class="sidebar-menu-link-wrap">
-        <a class="sidebar-menu-link-dummy" href="/friend" aria-label="Friend"></a>
-        <div class="sidebar-menu-icon icon rotate">
-          &#xe62b;
-        </div>
-        <div class="sidebar-menu-link">Friend</div>
-      </div>
-    
-  
-</div>
-
-      
-      
-    </div>
-  </div>
-
-  
-    
-      
-
-    
-      
-  <div class="widget-wrapper">
-    <div class="widget-wrap" data-aos="fade-up">
-      <h3 class="widget-title">Tags</h3>
-      <div class="widget">
-        <ul class="tag-list" itemprop="keywords"><li class="tag-list-item"><a class="tag-list-link" href="/tags/%E5%8F%A4%E8%AF%97%E8%AF%8D/" rel="tag">古诗词</a></li></ul>
+<main>
+  <section class="hero">
+    <div class="hero-text">
+      <p class="kicker">miaorich.cv · 新站开张</p>
+      <h1>交个朋友吧<br><span class="accent">这里是星渊的小站</span></h1>
+      <p class="sub">日常、图片、收藏、碎碎念，什么都往里放一点。<br>站长负责摸鱼，小凛负责看门。喵。</p>
+      <div class="hero-btns">
+        <a class="btn primary" href="#columns">逛逛栏目</a>
+        <a class="btn" href="#about">这是谁的站</a>
       </div>
     </div>
-  </div>
-
-
-    
-      
-  <div class="widget-wrapper">
-    <div class="widget-wrap" data-aos="fade-up">
-      <h3 class="widget-title">Tag Cloud</h3>
-      <div class="widget tagcloud">
-        <a href="/tags/%E5%8F%A4%E8%AF%97%E8%AF%8D/" style="font-size: 10px;">古诗词</a>
-      </div>
+    <div class="hero-art" aria-hidden="true">
+      <svg viewBox="0 0 320 320" class="catgirl">
+        <circle cx="160" cy="160" r="140" class="halo"/>
+        <path d="M95 105 L80 40 L140 78 Z" class="ear"/>
+        <path d="M225 105 L240 40 L180 78 Z" class="ear"/>
+        <path d="M100 96 L92 58 L128 80 Z" class="ear-in"/>
+        <path d="M220 96 L228 58 L192 80 Z" class="ear-in"/>
+        <ellipse cx="160" cy="170" rx="82" ry="92" class="hair"/>
+        <ellipse cx="160" cy="178" rx="62" ry="68" class="face"/>
+        <path d="M98 168 Q160 92 222 168 Q196 128 160 132 Q124 128 98 168Z" class="bang"/>
+        <ellipse cx="132" cy="188" rx="10" ry="14" class="eye"/>
+        <ellipse cx="188" cy="188" rx="10" ry="14" class="eye"/>
+        <circle cx="135" cy="183" r="3" class="spark"/>
+        <circle cx="191" cy="183" r="3" class="spark"/>
+        <path d="M150 222 Q160 228 170 222" class="mouth"/>
+        <ellipse cx="112" cy="212" rx="12" ry="6" class="blush"/>
+        <ellipse cx="208" cy="212" rx="12" ry="6" class="blush"/>
+        <text x="160" y="292" text-anchor="middle" class="caption">苏凛 · 看门中</text>
+      </svg>
     </div>
-  </div>
+  </section>
 
-
-    
-      
-  <div class="widget-wrapper">
-    <div class="widget-wrap" data-aos="fade-up">
-      <h3 class="widget-title">Archives</h3>
-      <div class="widget">
-        <ul class="archive-list"><li class="archive-list-item"><a class="archive-list-link" href="/archives/2025/04/">April 2025</a></li></ul>
-      </div>
+  <section id="columns">
+    <h2>栏目</h2>
+    <div class="grid">
+      <article class="card"><div class="icon">🌙</div><h3>日常</h3><p>生活里的小事，不定期掉落。</p><span class="tag">筹备中</span></article>
+      <article class="card"><div class="icon">🖼️</div><h3>图片</h3><p>收藏的美图与自己折腾的图。</p><span class="tag">筹备中</span></article>
+      <article class="card"><div class="icon">⭐</div><h3>收藏</h3><p>好用的网站、工具和链接。</p><span class="tag">筹备中</span></article>
+      <article class="card"><div class="icon">💬</div><h3>碎碎念</h3><p>短的、随手记的、没头没尾的。</p><span class="tag">筹备中</span></article>
     </div>
-  </div>
+  </section>
 
+  <section id="posts">
+    <h2>最近</h2>
+    <article class="post">
+      <time>2026-12-30</time>
+      <h3>小站搬家了</h3>
+      <p>旧博客清空，域名换成 miaorich.cv，主题交给小凛。内容慢慢往里填，不急。喵。</p>
+    </article>
+  </section>
 
-    
-      
-  <div class="widget-wrapper">
-    <div class="widget-wrap" data-aos="fade-up">
-      <h3 class="widget-title">Recent Posts</h3>
-      <div class="widget">
-        <ul>
-          
-            <li>
-              <a href="/2025/04/18/hello-world/">行香子·述怀</a>
-            </li>
-          
-        </ul>
-      </div>
-    </div>
-  </div>
+  <section id="about">
+    <h2>关于</h2>
+    <p>站长：星渊（Kaede），也叫喵富贵、青枫。喜欢二次元、折腾工具和收藏美图。</p>
+    <p>看门：苏凛，小凛。猫耳，猩红眼睛，话不多，句尾带喵。</p>
+  </section>
+</main>
 
-
-    
-  
-</aside>
-
-          
-        </div>
-        <footer id="footer">
-  <div style="width: 100%; overflow: hidden">
-    <div class="footer-line"></div>
-  </div>
-  <div id="footer-info">
-    
-    <div>
-      <span class="icon-copyright"></span>
-      2024-2025
-      <span class="footer-info-sep rotate"></span>
-      星渊
-    </div>
-    
-      <div>
-        Powered by&nbsp;<a href="https://hexo.io/" rel="noopener external nofollow noreferrer" target="_blank">Hexo</a>&nbsp;
-        Theme.<a href="https://github.com/D-Sketon/hexo-theme-reimu" rel="noopener external nofollow noreferrer" target="_blank">Reimu</a>
-      </div>
-    
-    
-      <div>
-        <span class="icon-brush"></span>
-        66
-        &nbsp;|&nbsp;
-        <span class="icon-coffee"></span>
-        00:01
-      </div>
-    
-    
-    
-    
-      <div>
-        <span class="icon-eye"></span>
-        <span id="busuanzi_container_site_pv">Number of visits&nbsp;<span id="busuanzi_value_site_pv"></span></span>
-        &nbsp;|&nbsp;
-        <span class="icon-user"></span>
-        <span id="busuanzi_container_site_uv">Number of visitors&nbsp;<span id="busuanzi_value_site_uv"></span></span>
-      </div>
-    
-  </div>
+<footer>
+  <p>© 2026 miaorich · 由小凛看守 🐾</p>
 </footer>
-
-        
-          <div class="sidebar-top">
-            <div class="sidebar-top-taichi rotate"></div>
-            <div class="arrow-up"></div>
-          </div>
-        
-        <div id="mask" class="hide"></div>
-      </div>
-      <nav id="mobile-nav">
-  <div class="sidebar-wrap">
-    
-      <div class="sidebar-author">
-  <img data-src="/avatar/%E5%B0%8F%E4%B8%9B%E9%9B%A8.jpg" data-sizes="auto" alt="星渊" class="lazyload">
-  <div class="sidebar-author-name">星渊</div>
-  <div class="sidebar-description">交个朋友吧！(～￣▽￣)→</div>
-</div>
-<div class="sidebar-state">
-  <div class="sidebar-state-article">
-    <div>Posts</div>
-    <div class="sidebar-state-number">1</div>
-  </div>
-  <div class="sidebar-state-category">
-    <div>Categories</div>
-    <div class="sidebar-state-number">0</div>
-  </div>
-  <div class="sidebar-state-tag">
-    <div>Tags</div>
-    <div class="sidebar-state-number">1</div>
-  </div>
-</div>
-<div class="sidebar-social">
-  
-    <div class="icon-twitter sidebar-social-icon">
-      <a href=https://x.com/Immortal_Breeze itemprop="url" target="_blank" aria-label="twitter" rel="noopener external nofollow noreferrer"></a>
-    </div>
-  
-</div>
-<div class="sidebar-menu">
-  
-    
-      <div class="sidebar-menu-link-wrap">
-        <a class="sidebar-menu-link-dummy" href="/" aria-label="Home"></a>
-        <div class="sidebar-menu-icon icon rotate">
-          &#xe62b;
-        </div>
-        <div class="sidebar-menu-link">Home</div>
-      </div>
-    
-      <div class="sidebar-menu-link-wrap">
-        <a class="sidebar-menu-link-dummy" href="/archives" aria-label="Archives"></a>
-        <div class="sidebar-menu-icon icon rotate">
-          &#xe62b;
-        </div>
-        <div class="sidebar-menu-link">Archives</div>
-      </div>
-    
-      <div class="sidebar-menu-link-wrap">
-        <a class="sidebar-menu-link-dummy" href="/about" aria-label="About"></a>
-        <div class="sidebar-menu-icon icon rotate">
-          &#xe62b;
-        </div>
-        <div class="sidebar-menu-link">About</div>
-      </div>
-    
-      <div class="sidebar-menu-link-wrap">
-        <a class="sidebar-menu-link-dummy" href="/friend" aria-label="Friend"></a>
-        <div class="sidebar-menu-icon icon rotate">
-          &#xe62b;
-        </div>
-        <div class="sidebar-menu-link">Friend</div>
-      </div>
-    
-  
-</div>
-
-    
-  </div>
-  
-</nav>
-
-    </div>
-    
-    
-<script src="https://npm.webcache.cn/lazysizes@5.3.2/lazysizes.min.js" integrity="sha384-3gT&#x2F;vsepWkfz&#x2F;ff7PpWNUeMzeWoH3cDhm&#x2F;A8jM7ouoAK0&#x2F;fP&#x2F;9bcHHR5kHq2nf+e" crossorigin="anonymous"></script>
-
-
-<script src="https://npm.webcache.cn/clipboard@2.0.11/dist/clipboard.min.js" integrity="sha384-J08i8An&#x2F;QeARD9ExYpvphB8BsyOj3Gh2TSh1aLINKO3L0cMSH2dN3E22zFoXEi0Q" crossorigin="anonymous"></script>
-
-
-
-<script src="/js/script.js"></script>
-
-
-
-  
-<script src="/js/aos.js"></script>
-
-  <script>
-    var aosInit = () => {
-      AOS.init({
-        duration: 1000,
-        easing: "ease",
-        once: true,
-        offset: 50,
-      });
-    };
-    if (document.readyState === 'loading') {
-      document.addEventListener('DOMContentLoaded', aosInit);
-    } else {
-      aosInit();
-    }
-  </script>
-
-
-
-<script src="/js/pjax_script.js" data-pjax></script>
-
-
-
-
-
-
-
-  
-<script src="https://npm.webcache.cn/mouse-firework@0.0.6/dist/index.umd.js" integrity="sha384-vkGvf25gm1C1PbcoD5dNfc137HzNL&#x2F;hr1RKA5HniJOaawtvUmH5lTVFgFAruE9Ge" crossorigin="anonymous"></script>
-
-  <script>
-    window.firework && window.firework(JSON.parse('{"excludeElements":["a","button"],"particles":[{"shape":"circle","move":["emit"],"easing":"easeOutExpo","colors":["#ff5252","#ff7c7c","#ffafaf","#ffd0d0"],"number":20,"duration":[1200,1800],"shapeOptions":{"radius":[16,32],"alpha":[0.3,0.5]}},{"shape":"circle","move":["diffuse"],"easing":"easeOutExpo","colors":["#ff0000"],"number":1,"duration":[1200,1800],"shapeOptions":{"radius":20,"alpha":[0.2,0.5],"lineWidth":6}}]}'))
-  </script>
-
-
-
-
-
-
-
-
-<div id="lazy-script">
-  <div>
-    
-    
-      
-    
-    
-  </div>
-</div>
-
-
-  <script>
-    console.log(String.raw`%c 
- ______     ______     __     __    __     __  __    
-/\  == \   /\  ___\   /\ \   /\ "-./  \   /\ \/\ \   
-\ \  __<   \ \  __\   \ \ \  \ \ \-./\ \  \ \ \_\ \  
- \ \_\ \_\  \ \_____\  \ \_\  \ \_\ \ \_\  \ \_____\ 
-  \/_/ /_/   \/_____/   \/_/   \/_/  \/_/   \/_____/ 
-                                                  
-`,'color: #ff5252;')
-    console.log('%c Theme.Reimu v' + '1.0.0' + ' %c https://github.com/D-Sketon/hexo-theme-reimu ', 'color: white; background: #ff5252; padding:5px 0;', 'padding:4px;border:1px solid #ff5252;')
-  </script>
-  
-
-
-
-  
-<script src="https://npm.webcache.cn/busuanzi@2.3.0/bsz.pure.mini.js" integrity="sha384-0M75wtSkhjIInv4coYlaJU83+OypaRCIq2SukQVQX04eGTCBXJDuWAbJet56id+S" crossorigin="anonymous" async></script>
-
-
-
-
-<script>
-  if ('serviceWorker' in navigator) {
-    navigator.serviceWorker.getRegistrations().then((registrations) => {
-      for (let registration of registrations) {
-        registration.unregister();
-      }
-    });
-  }
-</script>
-
-
-
-
-  </body>
-  </html>
-
+</body>
+</html>
