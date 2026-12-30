@@ -72,7 +72,8 @@ h2{font-size:26px;margin:0 0 20px}
 footer{position:relative;z-index:2;text-align:center;color:var(--muted);padding:30px;border-top:1px solid var(--line);font-size:14px}
 #top{position:fixed;right:22px;bottom:22px;z-index:30;width:50px;height:50px;border-radius:50%;border:none;cursor:pointer;font-size:22px;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;box-shadow:0 12px 28px rgba(214,28,78,.4);opacity:0;pointer-events:none;transition:.3s}
 #top.show{opacity:1;pointer-events:auto}
-.reveal{opacity:0;transform:translateY(26px);transition:.7s}
+.reveal{opacity:0;transform:translateY(26px);transition:.7s;animation:reveal-failsafe .7s ease 1.2s forwards}
+@keyframes reveal-failsafe{to{opacity:1;transform:none}}
 .reveal.in{opacity:1;transform:none}
 @view-transition{navigation:auto}
 ::view-transition-old(root){animation:vt-out .45s ease both}
