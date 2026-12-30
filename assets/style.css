@@ -113,8 +113,10 @@ footer{margin-top:auto}
 .tagcloud span:hover{color:var(--accent);transform:translateY(-3px) rotate(-2deg)}
 .prevnext{display:flex;justify-content:space-between;margin:26px 0 6px;color:var(--muted);font-weight:700}
 .prevnext a:hover{color:var(--accent)}
-body{cursor:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='28' height='28'><text y='22' font-size='22'>🐾</text></svg>") 6 6,auto}
-a,button{cursor:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='30' height='30'><text y='24' font-size='24'>🍁</text></svg>") 8 8,pointer}
+body{cursor:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='30' height='30'><g fill='white' stroke='%23d61c4e' stroke-width='1.4'><ellipse cx='15' cy='19' rx='6.5' ry='5.5'/><ellipse cx='6' cy='12' rx='3' ry='4'/><ellipse cx='12' cy='8' rx='3' ry='4.2'/><ellipse cx='19' cy='8' rx='3' ry='4.2'/><ellipse cx='25' cy='12' rx='3' ry='4'/></g></svg>") 8 8,auto}
+a,button{cursor:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='30' height='30'><g fill='white' stroke='%23d61c4e' stroke-width='1.4'><ellipse cx='15' cy='19' rx='6.5' ry='5.5'/><ellipse cx='6' cy='12' rx='3' ry='4'/><ellipse cx='12' cy='8' rx='3' ry='4.2'/><ellipse cx='19' cy='8' rx='3' ry='4.2'/><ellipse cx='25' cy='12' rx='3' ry='4'/></g></svg>") 8 8,pointer}
 #cursorRing{position:fixed;z-index:96;width:34px;height:34px;border:2px solid color-mix(in srgb,var(--accent) 65%,transparent);border-radius:50%;pointer-events:none;transform:translate(-50%,-50%);transition:width .2s,height .2s,border-color .2s}
 #cursorRing.big{width:54px;height:54px;border-color:var(--gold)}
 @media(pointer:coarse){#cursorRing{display:none}}
+
+#nextFrame{position:fixed;inset:0;width:100%;height:100%;border:0;z-index:94;background:var(--bg)}
